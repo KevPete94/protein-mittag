@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Protein-Mittag</title>
+<meta name="description" content="Mittagessen ohne Kochen mit 40–60 g Protein: Filter für Büro, Aufwand und Reste, mit Nährwerten und Einkaufsliste.">
+<meta name="theme-color" content="#e2412b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Protein-Mittag">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&display=swap">
+<style>
+/* VOICE everyday tool for a quick decision on the way to the supermarket
+   IDEA a shopping list crossed with a nutrition label: ruled lines, big protein figures
+   PICTURE the meal list itself, each line with its protein figure and an energy bar
+   COLOUR white ground, near-black ink, tomato red band and protein, amber carbs, warm grey fat, leaf green for vegetarian
+   TYPE Archivo 800 for titles and figures + the phone's system sans
+   LAYOUT phone: red filter band, then the list; wide: title left, filters right, list in two columns */
+:root{--bg:#fff;--ink:#16130f;--mute:#625b53;--line:#e8e3dc;--soft:#f6f3ef;--red:#d83a24;--kh:#e39a2d;--fat:#a39a90;--band:#e2412b;--swink:#b3261a;--cta:#c1301b;--okbg:#e4f1e7;--okink:#21613a;--warnbg:#fde7e2;--warnink:#9b2414;--field:#8d857c}
+@media (prefers-color-scheme:dark){:root{--bg:#121110;--ink:#f4f1ec;--mute:#aaa39a;--line:#2e2a26;--soft:#1d1b18;--red:#ff6a52;--kh:#e5a94f;--fat:#8f877e;--band:#8f2516;--swink:#8f2516;--cta:#d9432b;--okbg:#17301f;--okink:#8fd8a5;--warnbg:#3b1a14;--warnink:#ffb3a5;--field:#6d665e}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.top{background:var(--band);color:#fff;padding:max(20px,env(safe-area-inset-top)) 0 18px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font:800 34px/1.05 Archivo,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.sub{margin:6px 0 0;font-size:15px;opacity:.92}
+.ghost{flex:none;background:transparent;border:2px solid #fff;color:#fff;border-radius:999px;min-height:44px;padding:0 18px;font-weight:700;cursor:pointer}
+.ghost:active{background:rgba(255,255,255,.15)}
+.range-box{margin-top:18px}
+.range-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700}
+.range-head output{font:800 24px/1 Archivo,system-ui,sans-serif;white-space:nowrap}
+.range{position:relative;height:44px}
+.track{position:absolute;left:13px;right:13px;top:19px;height:6px;border-radius:3px;background:rgba(255,255,255,.32)}
+.fill{position:absolute;top:0;bottom:0;border-radius:3px;background:#fff}
+.range input{position:absolute;left:0;top:0;width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;pointer-events:none}
+.range input::-webkit-slider-runnable-track{height:44px;background:transparent}
+.range input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:26px;height:26px;margin-top:9px;border-radius:50%;background:#fff;border:3px solid var(--swink);box-shadow:0 1px 3px rgba(0,0,0,.3);cursor:pointer}
+.range input::-moz-range-track{background:transparent}
+.range input::-moz-range-thumb{pointer-events:auto;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--swink);cursor:pointer}
+.range input:focus-visible::-webkit-slider-thumb{outline:3px solid #fff;outline-offset:2px}
+.switches{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sw{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 15px 0 9px;border-radius:999px;border:2px solid rgba(255,255,255,.75);background:transparent;color:#fff;font-weight:650;font-size:15px;cursor:pointer;white-space:nowrap}
+.sw .k{position:relative;flex:none;width:32px;height:20px;border-radius:10px;background:rgba(255,255,255,.32);transition:background .15s}
+.sw .k::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw[aria-checked=true]{background:#fff;border-color:#fff;color:var(--swink)}
+.sw[aria-checked=true] .k{background:var(--swink)}
+.sw[aria-checked=true] .k::after{transform:translateX(12px)}
+.sw:focus-visible,.ghost:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bar-top{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:16px 0 10px;border-bottom:2px solid var(--ink)}
+#count{margin:0;font-weight:800;font-family:Archivo,system-ui,sans-serif;font-size:20px}
+.sort{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute)}
+select,input[type=text],textarea{font-size:16px;min-height:44px;border:1px solid var(--field);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);width:100%}
+.sort select{width:auto}
+select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.lp{background:var(--red)}
+.lkh{background:var(--kh)}
+.lf{background:var(--fat)}
+#list{margin-top:4px}
+.row{position:relative;border-bottom:1px solid var(--line)}
+.open{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;width:100%;padding:16px 0;border:0;background:none;text-align:left;cursor:pointer}
+.open:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:6px}
+.l{display:block}
+.name{display:block;font-weight:750;font-size:18px;line-height:1.25}
+.ing{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font-size:14px;color:var(--mute)}
+.prot{display:block;text-align:right;white-space:nowrap}
+.prot b{display:block;font:800 40px/1 Archivo,system-ui,sans-serif;letter-spacing:-.02em;color:var(--red)}
+.prot span{font-size:13px;color:var(--mute)}
+.meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:8px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.meta strong{color:var(--ink);white-space:nowrap}
+.ebar{grid-column:1/-1;display:flex;height:8px;margin-top:8px;border-radius:4px;overflow:hidden;background:var(--line)}
+.ebar i{display:block;height:100%}
+.ebar .p{background:var(--red)}
+.ebar .kh{background:var(--kh)}
+.ebar .f{background:var(--fat)}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-right:50px}
+.tag{padding:3px 9px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:650;white-space:nowrap}
+.tag.ok{background:var(--okbg);color:var(--okink)}
+.tag.warn{background:var(--warnbg);color:var(--warnink)}
+.star{position:absolute;right:-6px;bottom:6px;width:48px;height:48px;display:grid;place-items:center;border:0;background:none;color:var(--mute);cursor:pointer}
+.star path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.star[aria-pressed=true]{color:var(--kh)}
+.star[aria-pressed=true] path{fill:currentColor}
+.star:focus-visible{outline:3px solid var(--red);border-radius:50%}
+.empty{padding:28px 0}
+.empty p{margin:0 0 12px}
+.add{display:block;width:100%;min-height:54px;margin:22px 0 8px;border:2px dashed var(--field);border-radius:14px;background:none;font-weight:750;cursor:pointer}
+footer{padding:16px 0 max(32px,env(safe-area-inset-bottom));font-size:14px;color:var(--mute)}
+footer details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:14px}
+footer summary{font-weight:700;color:var(--ink);cursor:pointer;min-height:28px}
+footer textarea{margin-top:10px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--field);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
+.btn.primary{background:var(--cta);border-color:var(--cta);color:#fff}
+.btn.danger{color:var(--red);border-color:var(--red)}
+.btn:focus-visible,.add:focus-visible,.x:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+dialog{width:100%;max-width:640px;max-height:92vh;max-height:92svh;margin:auto auto 0;padding:0;border:0;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.sheet{padding:20px max(18px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.kick{margin:0;font-size:14px;font-weight:650;color:var(--mute)}
+.sheet h2{margin:2px 0 0;font:800 28px/1.1 Archivo,system-ui,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:24px;line-height:1;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 10px}
+.stat{padding:10px;border-radius:12px;background:var(--soft)}
+.stat b{display:block;font:800 23px/1.1 Archivo,system-ui,sans-serif;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mute)}
+.stat.p b{color:var(--red)}
+.sec{margin:22px 0 8px;font:800 19px/1.2 Archivo,system-ui,sans-serif}
+.shop{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.shop li{border-bottom:1px solid var(--line)}
+.shop label{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:54px;padding:8px 0;cursor:pointer}
+.shop input{width:22px;height:22px;margin:0;accent-color:var(--cta)}
+.shop input:checked+span{text-decoration:line-through;color:var(--mute)}
+.gw{color:var(--mute);white-space:nowrap}
+.shop .w{text-align:right;font-size:13px;line-height:1.35;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:15px}
+.note.warn{background:var(--warnbg);color:var(--warnink)}
+.steps{margin:0;padding-left:22px}
+.steps li+li{margin-top:4px}
+.f-row{display:grid;gap:6px;margin-top:14px}
+.f-row label,.checks legend{font-weight:700;font-size:15px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin:14px 0 0;padding:0;border:0}
+.checks legend{padding:0;margin-bottom:4px}
+.checks label{display:flex;align-items:center;gap:9px;min-height:44px;font-size:15px}
+.checks input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--cta)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 92px 44px;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .mt,.it .eig,.it .itn{grid-column:1/-1}
+.gr{position:relative;display:block}
+.gr input{padding-right:26px;text-align:right}
+.gr span{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.eig{display:grid;gap:8px;padding:10px;border-radius:12px;background:var(--soft)}
+.eig4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.eig4 label{display:grid;gap:2px;font-size:13px;color:var(--mute)}
+.hint,.itn{margin:0;font-size:13px;color:var(--mute)}
+.total{position:sticky;bottom:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-top:16px;padding:12px 0;border-top:2px solid var(--ink);background:var(--bg)}
+.total b{font:800 26px/1 Archivo,system-ui,sans-serif;color:var(--red)}
+.err{margin:8px 0 0;color:var(--red);font-weight:700;min-height:0}
+.err:empty{display:none}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));z-index:20;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;transform:translate(-50%,12px);opacity:0;visibility:hidden;transition:transform .2s,opacity .2s,visibility .2s;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+@media (min-width:700px){dialog{margin:auto;border-radius:20px}}
+@media (min-width:900px){
+.top .wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);column-gap:48px;align-items:start}
+.head{grid-row:1/3}
+.range-box{margin-top:0}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+}
+@media (max-width:600px){.sort .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#count{font-size:18px}}
+@media (max-width:380px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.prot b{font-size:34px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Protein-Mittag</h1>
+        <p class="sub">Ohne Kochen, aus dem Supermarkt</p>
+      </div>
+      <button class="ghost" id="zufall" type="button">Zufall</button>
+    </div>
+    <div class="range-box">
+      <div class="range-head"><label for="pmin">Protein pro Mahlzeit</label><output id="pout" for="pmin pmax">40–65 g</output></div>
+      <div class="range">
+        <div class="track"><div class="fill" id="fill"></div></div>
+        <input type="range" id="pmin" min="0" max="80" step="5" value="40" aria-label="Protein mindestens">
+        <input type="range" id="pmax" min="0" max="80" step="5" value="65" aria-label="Protein höchstens">
+      </div>
+    </div>
+    <div class="switches" id="switches" role="group" aria-label="Filter"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="bar-top">
+    <p id="count" aria-live="polite">Lädt …</p>
+    <label class="sort" for="sort"><span class="lbl">Sortieren</span>
+      <select id="sort">
+        <option value="p">Meiste Proteine</option>
+        <option value="kcal">Wenigste Kalorien</option>
+        <option value="dens">Protein je Kalorie</option>
+        <option value="name">Name</option>
+      </select>
+    </label>
+  </div>
+  <p class="legend"><span><i class="lp"></i>Energie aus Protein</span><span><i class="lkh"></i>Kohlenhydraten</span><span><i class="lf"></i>Fett</span></p>
+  <div id="list"></div>
+  <button class="add" id="neu" type="button">+ Eigenes Gericht anlegen</button>
+  <footer>
+    <details>
+      <summary>Eigene Gerichte sichern oder übertragen</summary>
+      <p>Eigene Gerichte und Favoriten liegen nur auf diesem Gerät. Zum Sichern oder für ein zweites Gerät hier kopieren und dort einfügen.</p>
+      <button class="btn" id="exp" type="button">Eigene Gerichte kopieren</button>
+      <textarea id="imp" rows="3" aria-label="Kopierte Gerichte einfügen" placeholder="Kopierte Gerichte hier einfügen"></textarea>
+      <div class="actions"><button class="btn" id="impbtn" type="button">Einfügen</button></div>
+    </details>
+    <p>Alle Werte sind Richtwerte aus typischen Nährwertangaben pro 100 g und schwanken je nach Marke. Wer genau mitzählt, schaut aufs Etikett.</p>
+  </footer>
+</main>
+
+<dialog id="detail" aria-labelledby="dt"></dialog>
+<dialog id="editor" aria-label="Eigenes Gericht"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const K = { f: 'pm1.filter', fav: 'pm1.fav', own: 'pm1.eigen' };
+const DEF = { buero: true, prep: true, reste: true, veggie: false, mikro: false, theke: false, fav: false, pmin: 40, pmax: 65, sort: 'p' };
+const SW = [['buero', 'Büro'], ['prep', 'Mit Vorbereitung'], ['reste', 'Keine Reste'], ['veggie', 'Vegetarisch'], ['mikro', 'Mikrowelle da'], ['theke', 'Heiße Theke'], ['fav', 'Favoriten']];
+const PREP = ['Nur auspacken', 'Kurz belegen', 'Zubereiten'];
+const PROPS = [['buero', 'Büro-tauglich (riecht nicht)'], ['ohneReste', 'Keine Reste'], ['veggie', 'Vegetarisch'], ['suess', 'Süß'], ['mikrowelle', 'Braucht Mikrowelle'], ['theke', 'Heiße Theke']];
+const NUM = ['g', 'kcal', 'p', 'kh', 'f'];
+const STAR = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = s => document.querySelector(s);
+const r0 = n => Math.round(n || 0);
+const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) && n >= 0 ? n : 0; };
+const de = n => String(n).replace('.', ',');
+
+let Z = {}, BASE = [], cur = [];
+let own = store.get(K.own, []); if (!Array.isArray(own)) own = [];
+let favs = new Set(store.get(K.fav, ['lachs-kombi']));
+let F = Object.assign({}, DEF, store.get(K.f, {}));
+const ticked = {};
+const dlg = $('#detail'), ed = $('#editor');
+
+function ing(it) { return it.z === 'eigen' ? it : (Z[it.z] || { n: it.z, kcal: 0, p: 0, kh: 0, f: 0 }); }
+function tot(items) {
+  const t = { kcal: 0, p: 0, kh: 0, f: 0 };
+  for (const it of items || []) { const z = ing(it), g = num(it.g); for (const k in t) t[k] += num(z[k]) * g / 100; }
+  return t;
+}
+function meals() {
+  return BASE.map(g => Object.assign({}, g, { own: false }))
+    .concat(own.map(g => Object.assign({}, g, { own: true })))
+    .map(g => Object.assign(g, { t: tot(g.items) }));
+}
+function find(id) { return meals().find(g => g.id === id); }
+function shares(t) { const e = t.p * 4 + t.kh * 4 + t.f * 9 || 1; return [t.p * 400 / e, t.kh * 400 / e, t.f * 900 / e]; }
+
+function ok(g) {
+  if (F.buero && !g.buero) return false;
+  if (!F.prep && g.prep > 0) return false;
+  if (F.reste && !g.ohneReste) return false;
+  if (F.veggie && !g.veggie) return false;
+  if (!F.mikro && g.mikrowelle) return false;
+  if (!F.theke && g.theke) return false;
+  if (F.fav && !favs.has(g.id)) return false;
+  const p = r0(g.t.p);
+  return p >= F.pmin && (F.pmax >= 80 || p <= F.pmax);
+}
+const SORT = {
+  p: (a, b) => b.t.p - a.t.p,
+  kcal: (a, b) => a.t.kcal - b.t.kcal,
+  dens: (a, b) => b.t.p / (b.t.kcal || 1) - a.t.p / (a.t.kcal || 1),
+  name: (a, b) => a.name.localeCompare(b.name, 'de')
+};
+
+function ebar(t) {
+  const [a, b, c] = shares(t);
+  return `<span class="ebar" aria-hidden="true"><i class="p" style="width:${a.toFixed(1)}%"></i><i class="kh" style="width:${b.toFixed(1)}%"></i><i class="f" style="width:${c.toFixed(1)}%"></i></span>`;
+}
+function tags(g) {
+  const a = [[PREP[g.prep] || PREP[0], '']];
+  if (g.ohneReste) a.push(['Keine Reste', 'ok']);
+  if (g.veggie) a.push(['Vegetarisch', 'ok']);
+  if (g.suess) a.push(['Süß', '']);
+  if (!g.buero) a.push(['Riecht', 'warn']);
+  if (g.mikrowelle) a.push(['Mikrowelle', '']);
+  if (g.theke) a.push(['Heiße Theke', '']);
+  if (g.own) a.push(['Eigenes', '']);
+  return a.map(([t, c]) => `<span class="tag ${c}">${esc(t)}</span>`).join('');
+}
+function row(g) {
+  const t = g.t, names = (g.items || []).map(it => ing(it).n).join(' · ');
+  return `<article class="row"><button class="open" type="button" data-open="${esc(g.id)}">` +
+    `<span class="l"><span class="name">${esc(g.name)}</span><span class="ing">${esc(names)}</span></span>` +
+    `<span class="prot"><b>${r0(t.p)}</b><span>g Protein</span></span>` +
+    `<span class="meta"><span><strong>${r0(t.kcal)}</strong> kcal</span><span>KH <strong>${r0(t.kh)} g</strong></span><span>Fett <strong>${r0(t.f)} g</strong></span></span>` +
+    ebar(t) + `<span class="tags">${tags(g)}</span></button>` +
+    `<button class="star" type="button" data-fav="${esc(g.id)}" aria-pressed="${favs.has(g.id)}" aria-label="Favorit: ${esc(g.name)}">${STAR}</button></article>`;
+}
+
+function render() {
+  const all = meals();
+  cur = all.filter(ok).sort(SORT[F.sort] || SORT.p);
+  $('#count').textContent = `${cur.length} von ${all.length} Gerichten`;
+  $('#list').innerHTML = cur.length ? cur.map(row).join('') :
+    '<div class="empty"><p>Keine Gerichte passen zu diesen Filtern.</p><button class="btn" type="button" data-reset>Filter zurücksetzen</button></div>';
+}
+function syncRange() {
+  const a = F.pmin / 80, b = Math.min(F.pmax, 80) / 80;
+  $('#fill').style.left = (a * 100) + '%';
+  $('#fill').style.width = ((b - a) * 100) + '%';
+  $('#pout').textContent = F.pmax >= 80 ? `ab ${F.pmin} g` : `${F.pmin}–${F.pmax} g`;
+  $('#pmin').value = F.pmin; $('#pmax').value = F.pmax;
+  $('#pmin').style.zIndex = F.pmin >= 70 ? 3 : 1; $('#pmax').style.zIndex = 2;
+}
+function syncSwitches() {
+  for (const b of document.querySelectorAll('[data-sw]')) b.setAttribute('aria-checked', String(!!F[b.dataset.sw]));
+  $('#sort').value = F.sort;
+}
+function save() { store.set(K.f, F); }
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 1800);
+}
+function copyText(s, msg) {
+  const fallback = () => {
+    const ta = document.createElement('textarea'); ta.value = s; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let done = false; try { done = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); toast(done ? msg : 'Kopieren nicht möglich');
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(() => toast(msg), fallback);
+  else fallback();
+}
+
+$('#switches').innerHTML = SW.map(([k, l]) => `<button class="sw" type="button" role="switch" data-sw="${k}" aria-checked="false"><span class="k" aria-hidden="true"></span>${esc(l)}</button>`).join('');
+$('#switches').addEventListener('click', e => {
+  const b = e.target.closest('[data-sw]'); if (!b) return;
+  F[b.dataset.sw] = !F[b.dataset.sw]; save(); syncSwitches(); render();
+});
+for (const id of ['pmin', 'pmax']) {
+  $('#' + id).addEventListener('input', e => {
+    let a = +$('#pmin').value, b = +$('#pmax').value;
+    if (a > b) { if (e.target.id === 'pmin') a = b; else b = a; }
+    F.pmin = a; F.pmax = b; syncRange(); render();
+  });
+  $('#' + id).addEventListener('change', save);
+}
+$('#sort').addEventListener('change', e => { F.sort = e.target.value; save(); render(); });
+$('#zufall').addEventListener('click', () => {
+  if (!cur.length) { toast('Keine Gerichte für diese Filter'); return; }
+  openDetail(cur[Math.floor(Math.random() * cur.length)].id);
+});
+$('#neu').addEventListener('click', () => openEditor(null, false));
+$('#list').addEventListener('click', e => {
+  const fav = e.target.closest('[data-fav]');
+  if (fav) {
+    const id = fav.dataset.fav;
+    if (favs.has(id)) favs.delete(id); else favs.add(id);
+    store.set(K.fav, [...favs]); fav.setAttribute('aria-pressed', String(favs.has(id)));
+    if (F.fav) render();
+    return;
+  }
+  const op = e.target.closest('[data-open]'); if (op) { openDetail(op.dataset.open); return; }
+  if (e.target.closest('[data-reset]')) { F = Object.assign({}, DEF); save(); syncSwitches(); syncRange(); render(); }
+});
+
+function openDetail(id) {
+  const g = find(id); if (!g) return;
+  const t = g.t, [a, b, c] = shares(t), tk = ticked[id] || (ticked[id] = new Set());
+  const dens = (t.p / (t.kcal || 1) * 100).toFixed(1);
+  const items = (g.items || []).map((it, i) => {
+    const z = ing(it), g0 = num(it.g);
+    return `<li><label><input type="checkbox" data-chk="${i}"${tk.has(i) ? ' checked' : ''}><span>${it.m ? `<strong>${esc(it.m)}</strong> ` : ''}${esc(z.n)} <span class="gw">${r0(g0)} g</span></span>` +
+      `<span class="w">${r0(num(z.p) * g0 / 100)} g Protein<br>${r0(num(z.kcal) * g0 / 100)} kcal</span></label></li>`;
+  }).join('');
+  dlg.innerHTML = `<div class="sheet">
+    <div class="sheet-head"><div><p class="kick">${esc(PREP[g.prep] || PREP[0])}${g.own ? ' · Eigenes Gericht' : ''}</p><h2 id="dt">${esc(g.name)}</h2></div>
+    <button class="x" type="button" data-close aria-label="Schließen">×</button></div>
+    <div class="stats"><div class="stat p"><b>${r0(t.p)} g</b><span>Protein</span></div><div class="stat"><b>${r0(t.kcal)}</b><span>kcal</span></div>
+    <div class="stat"><b>${r0(t.kh)} g</b><span>KH</span></div><div class="stat"><b>${r0(t.f)} g</b><span>Fett</span></div></div>
+    ${ebar(t)}
+    <p class="legend"><span><i class="lp"></i>Protein ${r0(a)} %</span><span><i class="lkh"></i>KH ${r0(b)} %</span><span><i class="lf"></i>Fett ${r0(c)} %</span><span>${de(dens)} g Protein je 100 kcal</span></p>
+    <h3 class="sec">Einkaufsliste</h3><ul class="shop">${items}</ul>
+    ${g.rest ? `<p class="note"><strong>Bleibt übrig:</strong> ${esc(g.rest)}</p>` : ''}
+    ${g.hinweis ? `<p class="note warn">${esc(g.hinweis)}</p>` : ''}
+    ${g.schritte && g.schritte.length ? `<h3 class="sec">So geht’s</h3><ol class="steps">${g.schritte.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
+    <div class="actions"><button class="btn primary" type="button" data-act="copy">Einkaufsliste kopieren</button>
+    <button class="btn" type="button" data-act="edit">${g.own ? 'Bearbeiten' : 'Als eigene Variante anpassen'}</button>
+    ${g.own ? '<button class="btn danger" type="button" data-act="del">Löschen</button>' : ''}</div></div>`;
+  dlg.dataset.id = id;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+dlg.addEventListener('click', e => {
+  if (e.target === dlg || e.target.closest('[data-close]')) { dlg.close(); return; }
+  const act = e.target.closest('[data-act]'); if (!act) return;
+  const g = find(dlg.dataset.id); if (!g) return;
+  if (act.dataset.act === 'copy') {
+    copyText(g.name + '\n' + g.items.map(it => `- ${it.m ? it.m + ' ' : ''}${ing(it).n} (${r0(num(it.g))} g)`).join('\n'), 'Einkaufsliste kopiert');
+  } else if (act.dataset.act === 'edit') {
+    dlg.close(); openEditor(g, g.own);
+  } else if (act.dataset.act === 'del') {
+    if (!act.dataset.armed) { act.dataset.armed = '1'; act.textContent = 'Wirklich löschen?'; return; }
+    own = own.filter(x => x.id !== g.id); favs.delete(g.id);
+    store.set(K.own, own); store.set(K.fav, [...favs]);
+    dlg.close(); render(); toast('Gelöscht');
+  }
+});
+dlg.addEventListener('change', e => {
+  const c = e.target.closest('[data-chk]'); if (!c) return;
+  const tk = ticked[dlg.dataset.id] || (ticked[dlg.dataset.id] = new Set());
+  if (c.checked) tk.add(+c.dataset.chk); else tk.delete(+c.dataset.chk);
+});
+
+let draft = null, editId = null;
+function clean(it) {
+  if (it.z === 'eigen') return { z: 'eigen', n: String(it.n || '').trim().slice(0, 80), kcal: num(it.kcal), p: num(it.p), kh: num(it.kh), f: num(it.f), g: num(it.g), m: String(it.m || '').slice(0, 60) };
+  return { z: String(it.z), g: num(it.g), m: String(it.m || '').slice(0, 60) };
+}
+function opts(sel) {
+  const list = Object.keys(Z).sort((a, b) => Z[a].n.localeCompare(Z[b].n, 'de'));
+  return list.map(k => `<option value="${esc(k)}"${k === sel ? ' selected' : ''}>${esc(Z[k].n)}</option>`).join('') +
+    `<option value="eigen"${sel === 'eigen' ? ' selected' : ''}>Eigene Zutat …</option>`;
+}
+function openEditor(src, isOwn) {
+  draft = src ? JSON.parse(JSON.stringify({
+    name: isOwn ? src.name : src.name + ' (Variante)', prep: src.prep || 0,
+    buero: !!src.buero, ohneReste: !!src.ohneReste, veggie: !!src.veggie, suess: !!src.suess, mikrowelle: !!src.mikrowelle, theke: !!src.theke,
+    items: src.items || [], schritte: src.schritte || [], rest: src.rest || '', hinweis: src.hinweis || ''
+  })) : { name: '', prep: 1, buero: true, ohneReste: true, veggie: false, suess: false, mikrowelle: false, theke: false, items: [{ z: 'haehnchen', g: 150, m: '1 Packung' }], schritte: [], rest: '', hinweis: '' };
+  editId = src && isOwn ? src.id : null;
+  ed.innerHTML = `<form class="sheet" id="edform" novalidate>
+    <div class="sheet-head"><h2>${editId ? 'Gericht bearbeiten' : 'Eigenes Gericht'}</h2><button class="x" type="button" data-close aria-label="Schließen">×</button></div>
+    <div class="f-row"><label for="e-name">Name</label><input id="e-name" type="text" maxlength="60" value="${esc(draft.name)}"></div>
+    <div class="f-row"><label for="e-prep">Aufwand</label><select id="e-prep">${PREP.map((p, i) => `<option value="${i}"${draft.prep === i ? ' selected' : ''}>${p}</option>`).join('')}</select></div>
+    <fieldset class="checks"><legend>Eigenschaften</legend>${PROPS.map(([k, l]) => `<label><input type="checkbox" id="e-${k}"${draft[k] ? ' checked' : ''}>${esc(l)}</label>`).join('')}</fieldset>
+    <h3 class="sec">Zutaten</h3><div id="items"></div>
+    <div class="actions"><button class="btn" type="button" id="additem">+ Zutat</button></div>
+    <div class="f-row"><label for="e-steps">So geht’s (ein Schritt pro Zeile)</label><textarea id="e-steps" rows="3">${esc(draft.schritte.join('\n'))}</textarea></div>
+    <div class="f-row"><label for="e-rest">Bleibt übrig (optional)</label><input id="e-rest" type="text" maxlength="120" value="${esc(draft.rest)}"></div>
+    <div class="total" id="etotal"></div>
+    <p class="err" id="eerr" role="alert"></p>
+    <div class="actions"><button class="btn primary" type="submit">Speichern</button><button class="btn" type="button" data-close>Abbrechen</button></div>
+  </form>`;
+  renderItems();
+  if (!ed.open) ed.showModal();
+}
+function renderItems() {
+  $('#items').innerHTML = draft.items.map((it, i) => {
+    const e = it.z === 'eigen';
+    return `<div class="it" data-i="${i}">
+      <select data-f="z" aria-label="Zutat">${opts(it.z)}</select>
+      <label class="gr"><input data-f="g" type="text" inputmode="decimal" value="${esc(de(num(it.g)))}" aria-label="Menge in Gramm"><span>g</span></label>
+      <button class="x" type="button" data-rm aria-label="Zutat entfernen">×</button>
+      <input class="mt" data-f="m" type="text" maxlength="60" value="${esc(it.m || '')}" placeholder="Menge im Laden, z. B. 1 Packung" aria-label="Menge im Laden">
+      ${e ? `<div class="eig"><input data-f="n" type="text" maxlength="80" value="${esc(it.n || '')}" placeholder="Name der Zutat" aria-label="Name der Zutat">
+      <div class="eig4">${[['kcal', 'kcal'], ['p', 'Protein'], ['kh', 'KH'], ['f', 'Fett']].map(([k, l]) => `<label>${l}<input data-f="${k}" type="text" inputmode="decimal" value="${it[k] === '' || it[k] == null ? '' : esc(de(it[k]))}"></label>`).join('')}</div>
+      <p class="hint">Werte je 100 g, vom Etikett</p></div>` : ''}
+      <p class="itn" data-itn></p></div>`;
+  }).join('');
+  updTotal();
+}
+function updTotal() {
+  document.querySelectorAll('#items .it').forEach(rowEl => {
+    const it = draft.items[+rowEl.dataset.i]; if (!it) return;
+    const z = ing(it), g = num(it.g);
+    rowEl.querySelector('[data-itn]').textContent = `${r0(num(z.p) * g / 100)} g Protein · ${r0(num(z.kcal) * g / 100)} kcal`;
+  });
+  const t = tot(draft.items);
+  $('#etotal').innerHTML = `<span><b>${r0(t.p)} g</b> Protein</span><span>${r0(t.kcal)} kcal · KH ${r0(t.kh)} g · Fett ${r0(t.f)} g</span>`;
+}
+ed.addEventListener('input', e => {
+  const f = e.target.dataset.f, rowEl = e.target.closest('.it'); if (!f || !rowEl) return;
+  const it = draft.items[+rowEl.dataset.i];
+  if (f === 'z') {
+    const nx = { z: e.target.value, g: it.g, m: it.m };
+    if (nx.z === 'eigen') Object.assign(nx, { n: '', kcal: '', p: '', kh: '', f: '' });
+    draft.items[+rowEl.dataset.i] = nx; renderItems(); return;
+  }
+  it[f] = NUM.includes(f) ? e.target.value : e.target.value;
+  updTotal();
+});
+ed.addEventListener('click', e => {
+  if (e.target === ed || e.target.closest('[data-close]')) { ed.close(); return; }
+  if (e.target.closest('#additem')) { draft.items.push({ z: 'haehnchen', g: 100, m: '' }); renderItems(); return; }
+  const rm = e.target.closest('[data-rm]');
+  if (rm) { draft.items.splice(+rm.closest('.it').dataset.i, 1); renderItems(); }
+});
+ed.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#e-name').value.trim();
+  const items = draft.items.map(clean);
+  const err = !name ? 'Bitte einen Namen eingeben.' :
+    !items.length ? 'Bitte mindestens eine Zutat eintragen.' :
+    items.some(it => !it.g) ? 'Bitte bei jeder Zutat die Gramm eintragen.' :
+    items.some(it => it.z === 'eigen' && !it.n) ? 'Bitte eigene Zutaten benennen.' : '';
+  $('#eerr').textContent = err; if (err) return;
+  const meal = { id: editId || ('eigen-' + Date.now().toString(36)), name, prep: +$('#e-prep').value, items,
+    schritte: $('#e-steps').value.split('\n').map(s => s.trim()).filter(Boolean), rest: $('#e-rest').value.trim() };
+  for (const [k] of PROPS) meal[k] = $('#e-' + k).checked;
+  if (draft.hinweis) meal.hinweis = draft.hinweis;
+  const i = own.findIndex(x => x.id === meal.id);
+  if (i >= 0) own[i] = meal; else own.push(meal);
+  const saved = store.set(K.own, own);
+  ed.close(); render(); toast(saved ? 'Gespeichert' : 'Nur bis zum Schließen gespeichert');
+  if (!ok(Object.assign({}, meal, { own: true, t: tot(meal.items) }))) setTimeout(() => toast('Gespeichert, aber durch Filter ausgeblendet'), 1900);
+});
+
+$('#exp').addEventListener('click', () => {
+  if (!own.length) { toast('Noch keine eigenen Gerichte'); return; }
+  copyText(JSON.stringify(own), 'Eigene Gerichte kopiert');
+});
+$('#impbtn').addEventListener('click', () => {
+  let data; try { data = JSON.parse($('#imp').value); } catch (e) { toast('Text nicht lesbar'); return; }
+  if (!Array.isArray(data)) data = [data];
+  let n = 0;
+  for (const g of data) {
+    if (!g || typeof g.name !== 'string' || !Array.isArray(g.items) || !g.items.length) continue;
+    const meal = { id: 'eigen-' + Date.now().toString(36) + n, name: g.name.slice(0, 60), prep: [0, 1, 2].includes(g.prep) ? g.prep : 1,
+      items: g.items.map(clean), schritte: Array.isArray(g.schritte) ? g.schritte.map(String).slice(0, 12) : [], rest: String(g.rest || '').slice(0, 120) };
+    for (const [k] of PROPS) meal[k] = !!g[k];
+    own.push(meal); n++;
+  }
+  store.set(K.own, own); render(); $('#imp').value = '';
+  toast(n === 1 ? '1 Gericht übernommen' : `${n} Gerichte übernommen`);
+});
+
+syncSwitches(); syncRange();
+Promise.all(['data/zutaten.json', 'data/gerichte.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u); return r.json(); })))
+  .then(([z, g]) => { delete z._info; Z = z; BASE = Array.isArray(g) ? g : []; render(); })
+  .catch(() => {
+    $('#count').textContent = 'Nicht geladen';
+    $('#list').innerHTML = '<div class="empty"><p>Die Gerichte konnten nicht geladen werden. Öffne die App einmal mit Internet, danach geht sie auch offline.</p></div>';
+  });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
