@@ -48,3 +48,14 @@ Nach einer Änderung an den Dateien in `sw.js` den Wert von `CACHE` hochzählen 
 ## Hinweis
 
 Alle Werte sind Richtwerte aus typischen Nährwertangaben und schwanken je nach Marke.
+
+---
+
+# Visitenkarte zu Kontakt (`visitenkarte/`)
+
+Zweite kleine App im selben Repo: Visitenkarte fotografieren, Text wird direkt auf dem Handy erkannt (Tesseract.js, Deutsch + Englisch), die Felder werden vorausgefüllt und lassen sich prüfen. „Zu Kontakten hinzufügen“ öffnet auf dem iPhone die Kontaktvorschau mit „Neuen Kontakt erstellen“. QR-Codes mit vCard werden ebenfalls gelesen.
+
+- Adresse: `…/protein-mittag/visitenkarte/` (GitHub Pages)
+- iPhone: in Safari öffnen → Teilen → „Zum Home-Bildschirm“
+- Das Foto verlässt das Handy nicht. Beim ersten Start werden die Sprachdaten (ca. 3 MB) einmalig geladen.
+- Die Erkennungsregeln (Name, Firma, Telefon, Adresse …) stehen in `visitenkarte/parser.js`.
