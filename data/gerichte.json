@@ -2,309 +2,901 @@
   {
     "id": "lachs-kombi",
     "name": "Lachs-Avocado-Kombi",
-    "prep": 1, "buero": true, "ohneReste": true, "veggie": false, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 1,
+    "buero": true,
+    "ohneReste": true,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "stremellachs", "g": 125, "m": "1 Packung" },
-      { "z": "fk_koernig_light", "g": 200, "m": "1 Becher" },
-      { "z": "avocado", "g": 140, "m": "1 Stück" },
-      { "z": "broetchen", "g": 70, "m": "1 Stück (Backstation)" }
+      {
+        "z": "stremellachs",
+        "g": 125,
+        "m": "1 Packung"
+      },
+      {
+        "z": "fk_koernig_light",
+        "g": 200,
+        "m": "1 Becher"
+      },
+      {
+        "z": "avocado",
+        "g": 140,
+        "m": "1 Stück"
+      },
+      {
+        "z": "broetchen",
+        "g": 70,
+        "m": "1 Stück (Backstation)"
+      }
     ],
-    "schritte": ["Avocado halbieren und auf das Brötchen drücken.", "Stremellachs zerzupfen, Frischkäse dazu, fertig."]
+    "schritte": [
+      "Avocado halbieren und auf das Brötchen drücken.",
+      "Stremellachs zerzupfen, Frischkäse dazu, fertig."
+    ]
   },
   {
     "id": "haehnchen-avocado-broetchen",
     "name": "Hähnchen-Avocado-Brötchen",
-    "prep": 1, "buero": true, "ohneReste": true, "veggie": false, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 1,
+    "buero": true,
+    "ohneReste": true,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "haehnchen", "g": 150, "m": "1 Packung" },
-      { "z": "avocado", "g": 140, "m": "1 Stück" },
-      { "z": "tomate", "g": 100, "m": "1 Stück" },
-      { "z": "broetchen", "g": 140, "m": "2 Stück (Backstation)" }
+      {
+        "z": "haehnchen",
+        "g": 150,
+        "m": "1 Packung"
+      },
+      {
+        "z": "avocado",
+        "g": 140,
+        "m": "1 Stück"
+      },
+      {
+        "z": "tomate",
+        "g": 100,
+        "m": "1 Stück"
+      },
+      {
+        "z": "broetchen",
+        "g": 140,
+        "m": "2 Stück (Backstation)"
+      }
     ],
-    "schritte": ["Avocado als Aufstrich auf die Brötchen drücken.", "Hähnchen und Tomatenscheiben drauf."]
+    "schritte": [
+      "Avocado als Aufstrich auf die Brötchen drücken.",
+      "Hähnchen und Tomatenscheiben drauf."
+    ]
   },
   {
     "id": "bresaola-caprese-broetchen",
     "name": "Bresaola-Caprese-Brötchen",
-    "prep": 1, "buero": true, "ohneReste": true, "veggie": false, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 1,
+    "buero": true,
+    "ohneReste": true,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "bresaola", "g": 80, "m": "1 Packung" },
-      { "z": "mozzarella_light", "g": 125, "m": "1 Kugel" },
-      { "z": "tomate", "g": 100, "m": "1 Stück" },
-      { "z": "ciabatta", "g": 80, "m": "1 Stück (Backstation)" }
+      {
+        "z": "bresaola",
+        "g": 80,
+        "m": "1 Packung"
+      },
+      {
+        "z": "mozzarella_light",
+        "g": 125,
+        "m": "1 Kugel"
+      },
+      {
+        "z": "tomate",
+        "g": 100,
+        "m": "1 Stück"
+      },
+      {
+        "z": "ciabatta",
+        "g": 80,
+        "m": "1 Stück (Backstation)"
+      }
     ],
-    "schritte": ["Ciabatta aufschneiden.", "Mit Bresaola, Mozzarella und Tomate belegen."]
+    "schritte": [
+      "Ciabatta aufschneiden.",
+      "Mit Bresaola, Mozzarella und Tomate belegen."
+    ]
   },
   {
     "id": "roastbeef-pudding",
     "name": "Roastbeef-Brötchen mit Pudding",
-    "prep": 1, "buero": true, "ohneReste": true, "veggie": false, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 1,
+    "buero": true,
+    "ohneReste": true,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "roastbeef", "g": 100, "m": "1 Packung" },
-      { "z": "broetchen", "g": 140, "m": "2 Stück (Backstation)" },
-      { "z": "pudding", "g": 200, "m": "1 Becher" }
+      {
+        "z": "roastbeef",
+        "g": 80,
+        "m": "1 Packung (80 g)"
+      },
+      {
+        "z": "broetchen",
+        "g": 140,
+        "m": "2 Stück (Backstation)"
+      },
+      {
+        "z": "pudding",
+        "g": 200,
+        "m": "1 Becher"
+      }
     ],
-    "schritte": ["Brötchen mit Roastbeef belegen.", "Protein-Pudding als Nachtisch."]
+    "schritte": [
+      "Brötchen mit Roastbeef belegen.",
+      "Protein-Pudding als Nachtisch."
+    ]
   },
   {
     "id": "thunfisch-broetchen",
     "name": "Thunfisch-Brötchen",
-    "prep": 1, "buero": false, "ohneReste": true, "veggie": false, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 1,
+    "buero": false,
+    "ohneReste": true,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "thunfisch", "g": 130, "m": "1 Dose" },
-      { "z": "tomate", "g": 100, "m": "1 Stück" },
-      { "z": "broetchen", "g": 140, "m": "2 Stück (Backstation)" }
+      {
+        "z": "thunfisch",
+        "g": 130,
+        "m": "1 Dose"
+      },
+      {
+        "z": "tomate",
+        "g": 100,
+        "m": "1 Stück"
+      },
+      {
+        "z": "broetchen",
+        "g": 140,
+        "m": "2 Stück (Backstation)"
+      }
     ],
-    "schritte": ["Thunfisch abgießen.", "Mit Tomatenscheiben auf die Brötchen."],
+    "schritte": [
+      "Thunfisch abgießen.",
+      "Mit Tomatenscheiben auf die Brötchen."
+    ],
     "hinweis": "Riecht im Büro."
   },
   {
     "id": "skyr-banane",
     "name": "Skyr mit Banane",
-    "prep": 0, "buero": true, "ohneReste": true, "veggie": true, "suess": true, "mikrowelle": false, "theke": false,
+    "prep": 0,
+    "buero": true,
+    "ohneReste": true,
+    "veggie": true,
+    "suess": true,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "skyr", "g": 450, "m": "1 großer Becher" },
-      { "z": "banane", "g": 120, "m": "1 Stück" }
+      {
+        "z": "skyr",
+        "g": 450,
+        "m": "1 großer Becher"
+      },
+      {
+        "z": "banane",
+        "g": 120,
+        "m": "1 Stück"
+      }
     ],
-    "schritte": ["Banane reinschneiden oder dazu essen."]
+    "schritte": [
+      "Banane reinschneiden oder dazu essen."
+    ]
   },
   {
     "id": "togo-drink",
     "name": "To-go-Salat mit Protein-Drink",
-    "prep": 0, "buero": true, "ohneReste": true, "veggie": false, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 0,
+    "buero": true,
+    "ohneReste": true,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "togo_salat", "g": 280, "m": "1 Schale" },
-      { "z": "drink", "g": 330, "m": "1 Flasche" }
+      {
+        "z": "togo_salat",
+        "g": 310,
+        "m": "1 Schale (High Protein)"
+      },
+      {
+        "z": "drink",
+        "g": 260,
+        "m": "1 Flasche"
+      }
     ],
-    "schritte": ["Auspacken, fertig."],
+    "schritte": [
+      "Auspacken, fertig."
+    ],
     "hinweis": "Fertigsalate schwanken stark. Etikett prüfen."
   },
   {
     "id": "schreibtisch-kombi",
     "name": "Hähnchen pur mit Pudding",
-    "prep": 0, "buero": true, "ohneReste": true, "veggie": false, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 0,
+    "buero": true,
+    "ohneReste": true,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "haehnchen", "g": 150, "m": "1 Packung" },
-      { "z": "pudding", "g": 200, "m": "1 Becher" },
-      { "z": "broetchen", "g": 70, "m": "1 Stück (Backstation)" },
-      { "z": "snackgemuese", "g": 200, "m": "1 Schale" }
+      {
+        "z": "haehnchen",
+        "g": 150,
+        "m": "1 Packung"
+      },
+      {
+        "z": "pudding",
+        "g": 200,
+        "m": "1 Becher"
+      },
+      {
+        "z": "broetchen",
+        "g": 70,
+        "m": "1 Stück (Backstation)"
+      },
+      {
+        "z": "snackgemuese",
+        "g": 200,
+        "m": "1 Schale"
+      }
     ],
-    "schritte": ["Hähnchen direkt aus der Packung essen, Gemüse zum Knabbern dazu."]
+    "schritte": [
+      "Hähnchen direkt aus der Packung essen, Gemüse zum Knabbern dazu."
+    ]
   },
   {
     "id": "haehnchen-wraps",
     "name": "Hähnchen-Wraps",
-    "prep": 2, "buero": true, "ohneReste": false, "veggie": false, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 2,
+    "buero": true,
+    "ohneReste": false,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "haehnchen", "g": 150, "m": "1 Packung" },
-      { "z": "fk_koernig", "g": 100, "m": "½ Becher" },
-      { "z": "wrap", "g": 120, "m": "2 Stück" },
-      { "z": "rucola", "g": 30, "m": "1 Handvoll" },
-      { "z": "kirschtomaten", "g": 100, "m": "1 Handvoll" },
-      { "z": "gurke", "g": 100, "m": "¼ Gurke" }
+      {
+        "z": "haehnchen",
+        "g": 150,
+        "m": "1 Packung"
+      },
+      {
+        "z": "fk_koernig",
+        "g": 100,
+        "m": "½ Becher"
+      },
+      {
+        "z": "wrap",
+        "g": 120,
+        "m": "2 Stück"
+      },
+      {
+        "z": "rucola",
+        "g": 30,
+        "m": "1 Handvoll"
+      },
+      {
+        "z": "kirschtomaten",
+        "g": 100,
+        "m": "1 Handvoll"
+      },
+      {
+        "z": "gurke",
+        "g": 100,
+        "m": "¼ Gurke"
+      }
     ],
-    "schritte": ["Frischkäse auf die Wraps streichen.", "Hähnchen, Rucola, Tomaten und Gurke drauf.", "Einrollen."],
+    "schritte": [
+      "Frischkäse auf die Wraps streichen.",
+      "Hähnchen, Rucola, Tomaten und Gurke drauf.",
+      "Einrollen."
+    ],
     "rest": "Halber Becher Frischkäse, restliche Wraps, Gurke"
   },
   {
     "id": "raeucherlachs-teller",
     "name": "Räucherlachs-Teller",
-    "prep": 1, "buero": true, "ohneReste": false, "veggie": false, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 1,
+    "buero": true,
+    "ohneReste": false,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "raeucherlachs", "g": 200, "m": "2 kleine oder 1 große Packung" },
-      { "z": "fk_koernig", "g": 100, "m": "½ Becher" },
-      { "z": "broetchen", "g": 70, "m": "1 Stück oder Bagel" },
-      { "z": "gurke", "g": 100, "m": "¼ Gurke" }
+      {
+        "z": "raeucherlachs",
+        "g": 200,
+        "m": "2 Packungen à 100 g"
+      },
+      {
+        "z": "fk_koernig",
+        "g": 100,
+        "m": "½ Becher"
+      },
+      {
+        "z": "broetchen",
+        "g": 70,
+        "m": "1 Stück oder Bagel"
+      },
+      {
+        "z": "gurke",
+        "g": 100,
+        "m": "¼ Gurke"
+      }
     ],
-    "schritte": ["Brötchen mit Frischkäse bestreichen.", "Lachs und Gurke dazu."],
+    "schritte": [
+      "Brötchen mit Frischkäse bestreichen.",
+      "Lachs und Gurke dazu."
+    ],
     "rest": "Halber Becher Frischkäse, Gurke"
   },
   {
     "id": "roastbeef-eiweissbrot",
     "name": "Roastbeef-Brote",
-    "prep": 1, "buero": true, "ohneReste": false, "veggie": false, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 1,
+    "buero": true,
+    "ohneReste": false,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "roastbeef", "g": 150, "m": "1 große Packung" },
-      { "z": "eiweissbrot", "g": 90, "m": "3 Scheiben" },
-      { "z": "senf_gurken", "g": 60, "m": "etwas" }
+      {
+        "z": "roastbeef",
+        "g": 160,
+        "m": "2 Packungen à 80 g"
+      },
+      {
+        "z": "eiweissbrot",
+        "g": 90,
+        "m": "3 Scheiben"
+      },
+      {
+        "z": "senf_gurken",
+        "g": 60,
+        "m": "etwas"
+      }
     ],
-    "schritte": ["Eiweißbrot mit Senf bestreichen.", "Roastbeef und Gewürzgurken drauf."],
+    "schritte": [
+      "Eiweißbrot mit Senf bestreichen.",
+      "Roastbeef und Gewürzgurken drauf."
+    ],
     "rest": "Eiweißbrot, Senf, Gewürzgurken"
   },
   {
     "id": "griechischer-salat",
     "name": "Griechischer Salat mit Hähnchen",
-    "prep": 2, "buero": true, "ohneReste": false, "veggie": false, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 2,
+    "buero": true,
+    "ohneReste": false,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "haehnchen", "g": 150, "m": "1 Packung" },
-      { "z": "feta", "g": 100, "m": "½ Packung" },
-      { "z": "gurke", "g": 150, "m": "⅓ Gurke" },
-      { "z": "tomate", "g": 150, "m": "1–2 Stück" },
-      { "z": "paprika", "g": 100, "m": "½ Stück" },
-      { "z": "oliven", "g": 30, "m": "1 Handvoll" },
-      { "z": "zwiebel", "g": 30, "m": "¼ Stück" }
+      {
+        "z": "haehnchen",
+        "g": 150,
+        "m": "1 Packung"
+      },
+      {
+        "z": "feta",
+        "g": 100,
+        "m": "½ Packung"
+      },
+      {
+        "z": "gurke",
+        "g": 150,
+        "m": "⅓ Gurke"
+      },
+      {
+        "z": "tomate",
+        "g": 150,
+        "m": "1–2 Stück"
+      },
+      {
+        "z": "paprika",
+        "g": 100,
+        "m": "½ Stück"
+      },
+      {
+        "z": "oliven",
+        "g": 30,
+        "m": "1 Handvoll"
+      },
+      {
+        "z": "zwiebel",
+        "g": 30,
+        "m": "¼ Stück"
+      }
     ],
-    "schritte": ["Gemüse schneiden.", "Feta zerbröseln, Hähnchen dazu."],
+    "schritte": [
+      "Gemüse schneiden.",
+      "Feta zerbröseln, Hähnchen dazu."
+    ],
     "rest": "Feta, Oliven, Gemüse"
   },
   {
     "id": "quark-brotzeit",
     "name": "Brotzeit mit Kräuterquark",
-    "prep": 2, "buero": true, "ohneReste": false, "veggie": false, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 2,
+    "buero": true,
+    "ohneReste": false,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "magerquark", "g": 250, "m": "1 Becher" },
-      { "z": "putenbrust", "g": 100, "m": "1 Packung" },
-      { "z": "vollkornbrot", "g": 100, "m": "2 Scheiben" },
-      { "z": "rohkost", "g": 150, "m": "1 Handvoll" }
+      {
+        "z": "magerquark",
+        "g": 250,
+        "m": "1 Becher"
+      },
+      {
+        "z": "putenbrust",
+        "g": 100,
+        "m": "1 Packung"
+      },
+      {
+        "z": "vollkornbrot",
+        "g": 100,
+        "m": "2 Scheiben"
+      },
+      {
+        "z": "rohkost",
+        "g": 150,
+        "m": "1 Handvoll"
+      }
     ],
-    "schritte": ["Quark mit Salz, Pfeffer und Schnittlauch anrühren.", "Mit Brot, Putenbrust und Rohkost essen."],
+    "schritte": [
+      "Quark mit Salz, Pfeffer und Schnittlauch anrühren.",
+      "Mit Brot, Putenbrust und Rohkost essen."
+    ],
     "rest": "Brot, Gewürze, Schnittlauch"
   },
   {
     "id": "caprese-schinken",
     "name": "Caprese mit Schinken",
-    "prep": 2, "buero": true, "ohneReste": false, "veggie": false, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 2,
+    "buero": true,
+    "ohneReste": false,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "mozzarella_light", "g": 125, "m": "1 Kugel" },
-      { "z": "kochschinken", "g": 100, "m": "1 Packung" },
-      { "z": "tomate", "g": 200, "m": "2 Stück" },
-      { "z": "ciabatta", "g": 80, "m": "1 Stück" }
+      {
+        "z": "mozzarella_light",
+        "g": 125,
+        "m": "1 Kugel"
+      },
+      {
+        "z": "kochschinken",
+        "g": 100,
+        "m": "1 Packung"
+      },
+      {
+        "z": "tomate",
+        "g": 200,
+        "m": "2 Stück"
+      },
+      {
+        "z": "ciabatta",
+        "g": 80,
+        "m": "1 Stück"
+      }
     ],
-    "schritte": ["Mozzarella und Tomaten in Scheiben schneiden.", "Mit Schinken und Basilikum anrichten."],
+    "schritte": [
+      "Mozzarella und Tomaten in Scheiben schneiden.",
+      "Mit Schinken und Basilikum anrichten."
+    ],
     "rest": "Basilikum"
   },
   {
     "id": "skyr-nuesse",
     "name": "Skyr mit Banane und Nüssen",
-    "prep": 0, "buero": true, "ohneReste": false, "veggie": true, "suess": true, "mikrowelle": false, "theke": false,
+    "prep": 0,
+    "buero": true,
+    "ohneReste": false,
+    "veggie": true,
+    "suess": true,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "skyr", "g": 450, "m": "1 großer Becher" },
-      { "z": "banane", "g": 120, "m": "1 Stück" },
-      { "z": "nuesse", "g": 25, "m": "1 Handvoll" }
+      {
+        "z": "skyr",
+        "g": 450,
+        "m": "1 großer Becher"
+      },
+      {
+        "z": "banane",
+        "g": 120,
+        "m": "1 Stück"
+      },
+      {
+        "z": "nuesse",
+        "g": 25,
+        "m": "1 Handvoll"
+      }
     ],
-    "schritte": ["Banane und Nüsse in den Skyr."],
+    "schritte": [
+      "Banane und Nüsse in den Skyr."
+    ],
     "rest": "Nüsse"
   },
   {
     "id": "thunfisch-eier",
     "name": "Thunfisch mit Eiern",
-    "prep": 1, "buero": false, "ohneReste": false, "veggie": false, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 1,
+    "buero": false,
+    "ohneReste": false,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "thunfisch", "g": 130, "m": "1 Dose" },
-      { "z": "ei", "g": 120, "m": "2 Stück (Kühlregal)" },
-      { "z": "broetchen", "g": 70, "m": "1 Stück" }
+      {
+        "z": "thunfisch",
+        "g": 130,
+        "m": "1 Dose"
+      },
+      {
+        "z": "ei",
+        "g": 120,
+        "m": "2 Stück (Kühlregal)"
+      },
+      {
+        "z": "broetchen",
+        "g": 70,
+        "m": "1 Stück"
+      }
     ],
-    "schritte": ["Thunfisch abgießen, Eier pellen.", "Mit dem Brötchen essen."],
+    "schritte": [
+      "Thunfisch abgießen, Eier pellen.",
+      "Mit dem Brötchen essen."
+    ],
     "hinweis": "Riecht im Büro.",
     "rest": "Restliche gekochte Eier"
   },
   {
     "id": "thunfisch-bohnen",
     "name": "Thunfisch-Bohnen-Salat",
-    "prep": 2, "buero": false, "ohneReste": false, "veggie": false, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 2,
+    "buero": false,
+    "ohneReste": false,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "thunfisch", "g": 130, "m": "1 Dose" },
-      { "z": "kidneybohnen", "g": 240, "m": "1 Dose" },
-      { "z": "mais", "g": 70, "m": "½ kleine Dose" },
-      { "z": "zwiebel", "g": 30, "m": "¼ Stück" },
-      { "z": "olivenoel", "g": 10, "m": "1 EL" }
+      {
+        "z": "thunfisch",
+        "g": 130,
+        "m": "1 Dose"
+      },
+      {
+        "z": "kidneybohnen",
+        "g": 240,
+        "m": "1 Dose"
+      },
+      {
+        "z": "mais",
+        "g": 70,
+        "m": "½ kleine Dose"
+      },
+      {
+        "z": "zwiebel",
+        "g": 30,
+        "m": "¼ Stück"
+      },
+      {
+        "z": "olivenoel",
+        "g": 10,
+        "m": "1 EL"
+      }
     ],
-    "schritte": ["Dosen abgießen und abspülen.", "Zwiebel würfeln, alles mit Essig und Öl mischen."],
+    "schritte": [
+      "Dosen abgießen und abspülen.",
+      "Zwiebel würfeln, alles mit Essig und Öl mischen."
+    ],
     "hinweis": "Riecht im Büro.",
     "rest": "Mais, Essig, Öl"
   },
   {
     "id": "grillhaehnchen",
     "name": "Halbes Grillhähnchen",
-    "prep": 0, "buero": false, "ohneReste": true, "veggie": false, "suess": false, "mikrowelle": false, "theke": true,
+    "prep": 0,
+    "buero": false,
+    "ohneReste": true,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": true,
     "items": [
-      { "z": "grillhaehnchen", "g": 200, "m": "½ Hähnchen (ca. 200 g Fleisch)" },
-      { "z": "broetchen", "g": 70, "m": "1 Stück" },
-      { "z": "snackgemuese", "g": 150, "m": "1 Schale" }
+      {
+        "z": "grillhaehnchen",
+        "g": 200,
+        "m": "½ Hähnchen (ca. 200 g Fleisch)"
+      },
+      {
+        "z": "broetchen",
+        "g": 70,
+        "m": "1 Stück"
+      },
+      {
+        "z": "snackgemuese",
+        "g": 150,
+        "m": "1 Schale"
+      }
     ],
-    "schritte": ["An der heißen Theke holen, fertig."],
+    "schritte": [
+      "An der heißen Theke holen, fertig."
+    ],
     "hinweis": "Nur in Märkten mit heißer Theke. Deutlich fettiger, wenn man die Haut mitisst."
   },
   {
     "id": "raeuchertofu-bowl",
     "name": "Räuchertofu-Bowl",
-    "prep": 2, "buero": true, "ohneReste": false, "veggie": true, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 2,
+    "buero": true,
+    "ohneReste": false,
+    "veggie": true,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "raeuchertofu", "g": 200, "m": "1 Packung" },
-      { "z": "kichererbsen", "g": 240, "m": "1 Dose" },
-      { "z": "hummus", "g": 50, "m": "¼ Becher" },
-      { "z": "gurke", "g": 100, "m": "¼ Gurke" },
-      { "z": "kirschtomaten", "g": 100, "m": "1 Handvoll" }
+      {
+        "z": "raeuchertofu",
+        "g": 200,
+        "m": "1 Packung"
+      },
+      {
+        "z": "kichererbsen",
+        "g": 240,
+        "m": "1 Dose"
+      },
+      {
+        "z": "hummus",
+        "g": 50,
+        "m": "¼ Becher"
+      },
+      {
+        "z": "gurke",
+        "g": 100,
+        "m": "¼ Gurke"
+      },
+      {
+        "z": "kirschtomaten",
+        "g": 100,
+        "m": "1 Handvoll"
+      }
     ],
-    "schritte": ["Tofu würfeln, Kichererbsen abgießen.", "Gemüse schneiden, mit Hummus mischen."],
+    "schritte": [
+      "Tofu würfeln, Kichererbsen abgießen.",
+      "Gemüse schneiden, mit Hummus mischen."
+    ],
     "rest": "Hummus, Gurke"
   },
   {
     "id": "haehnchen-hummus-pita",
     "name": "Hähnchen mit Hummus und Pita",
-    "prep": 2, "buero": true, "ohneReste": false, "veggie": false, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 2,
+    "buero": true,
+    "ohneReste": false,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "haehnchen", "g": 150, "m": "1 Packung" },
-      { "z": "hummus", "g": 100, "m": "½ Becher" },
-      { "z": "pita", "g": 70, "m": "1 Stück" },
-      { "z": "gurke", "g": 100, "m": "¼ Gurke" },
-      { "z": "tomate", "g": 100, "m": "1 Stück" }
+      {
+        "z": "haehnchen",
+        "g": 150,
+        "m": "1 Packung"
+      },
+      {
+        "z": "hummus",
+        "g": 100,
+        "m": "½ Becher"
+      },
+      {
+        "z": "pita",
+        "g": 70,
+        "m": "1 Stück"
+      },
+      {
+        "z": "gurke",
+        "g": 100,
+        "m": "¼ Gurke"
+      },
+      {
+        "z": "tomate",
+        "g": 100,
+        "m": "1 Stück"
+      }
     ],
-    "schritte": ["Pita aufschneiden und mit Hummus bestreichen.", "Hähnchen und Gemüse rein."],
+    "schritte": [
+      "Pita aufschneiden und mit Hummus bestreichen.",
+      "Hähnchen und Gemüse rein."
+    ],
     "rest": "Hummus, Pita, Gurke"
   },
   {
     "id": "garnelen-cocktail",
     "name": "Garnelen-Cocktail",
-    "prep": 2, "buero": true, "ohneReste": false, "veggie": false, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 2,
+    "buero": true,
+    "ohneReste": false,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "garnelen", "g": 200, "m": "1 Packung" },
-      { "z": "skyr", "g": 150, "m": "1 kleiner Becher" },
-      { "z": "ketchup", "g": 20, "m": "1 EL" },
-      { "z": "blattsalat", "g": 50, "m": "ein paar Blätter" },
-      { "z": "baguette", "g": 60, "m": "1 Stück" }
+      {
+        "z": "garnelen",
+        "g": 160,
+        "m": "2 Packungen à 80 g"
+      },
+      {
+        "z": "skyr",
+        "g": 150,
+        "m": "1 kleiner Becher"
+      },
+      {
+        "z": "ketchup",
+        "g": 20,
+        "m": "1 EL"
+      },
+      {
+        "z": "blattsalat",
+        "g": 50,
+        "m": "ein paar Blätter"
+      },
+      {
+        "z": "baguette",
+        "g": 60,
+        "m": "1 Stück"
+      }
     ],
-    "schritte": ["Skyr mit Ketchup zum Dip verrühren.", "Mit Garnelen auf den Salat, Baguette dazu."],
+    "schritte": [
+      "Skyr mit Ketchup zum Dip verrühren.",
+      "Mit Garnelen auf den Salat, Baguette dazu."
+    ],
     "rest": "Ketchup, Salat"
   },
   {
     "id": "bresaola-teller",
     "name": "Bresaola-Teller",
-    "prep": 1, "buero": true, "ohneReste": false, "veggie": false, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 1,
+    "buero": true,
+    "ohneReste": false,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "bresaola", "g": 100, "m": "1 Packung" },
-      { "z": "parmesan", "g": 30, "m": "ein Stück" },
-      { "z": "rucola", "g": 50, "m": "½ Packung" },
-      { "z": "ciabatta", "g": 80, "m": "1 Stück" }
+      {
+        "z": "bresaola",
+        "g": 100,
+        "m": "1 Packung (ca. 100 g)"
+      },
+      {
+        "z": "parmesan",
+        "g": 30,
+        "m": "ein Stück"
+      },
+      {
+        "z": "rucola",
+        "g": 50,
+        "m": "½ Packung"
+      },
+      {
+        "z": "ciabatta",
+        "g": 80,
+        "m": "1 Stück"
+      }
     ],
-    "schritte": ["Bresaola auf Rucola legen.", "Parmesan drüberhobeln, Zitrone drüber."],
+    "schritte": [
+      "Bresaola auf Rucola legen.",
+      "Parmesan drüberhobeln, Zitrone drüber."
+    ],
     "rest": "Parmesan, Rucola, Zitrone"
   },
   {
     "id": "harzer",
     "name": "Harzer Käse mit Zwiebeln",
-    "prep": 1, "buero": false, "ohneReste": false, "veggie": true, "suess": false, "mikrowelle": false, "theke": false,
+    "prep": 1,
+    "buero": false,
+    "ohneReste": false,
+    "veggie": true,
+    "suess": false,
+    "mikrowelle": false,
+    "theke": false,
     "items": [
-      { "z": "harzer", "g": 200, "m": "1 Packung" },
-      { "z": "zwiebel", "g": 50, "m": "½ Stück" },
-      { "z": "vollkornbrot", "g": 50, "m": "1 Scheibe" }
+      {
+        "z": "harzer",
+        "g": 200,
+        "m": "1 Packung"
+      },
+      {
+        "z": "zwiebel",
+        "g": 50,
+        "m": "½ Stück"
+      },
+      {
+        "z": "vollkornbrot",
+        "g": 50,
+        "m": "1 Scheibe"
+      }
     ],
-    "schritte": ["Zwiebel in Ringe schneiden, mit etwas Essig über den Käse.", "Mit Brot essen."],
+    "schritte": [
+      "Zwiebel in Ringe schneiden, mit etwas Essig über den Käse.",
+      "Mit Brot essen."
+    ],
     "hinweis": "Riecht stark. Viel Protein bei sehr wenig Kalorien.",
     "rest": "Brot, Zwiebel, Essig"
   },
   {
     "id": "lachs-poke",
     "name": "Lachs-Poke-Bowl",
-    "prep": 1, "buero": true, "ohneReste": false, "veggie": false, "suess": false, "mikrowelle": true, "theke": false,
+    "prep": 1,
+    "buero": true,
+    "ohneReste": false,
+    "veggie": false,
+    "suess": false,
+    "mikrowelle": true,
+    "theke": false,
     "items": [
-      { "z": "raeucherlachs", "g": 200, "m": "2 kleine oder 1 große Packung" },
-      { "z": "avocado", "g": 140, "m": "1 Stück" },
-      { "z": "express_reis", "g": 125, "m": "1 Becher" },
-      { "z": "sojasauce", "g": 15, "m": "1 EL" },
-      { "z": "gurke", "g": 100, "m": "¼ Gurke" }
+      {
+        "z": "raeucherlachs",
+        "g": 200,
+        "m": "2 Packungen à 100 g"
+      },
+      {
+        "z": "avocado",
+        "g": 140,
+        "m": "1 Stück"
+      },
+      {
+        "z": "express_reis",
+        "g": 125,
+        "m": "½ Beutel"
+      },
+      {
+        "z": "sojasauce",
+        "g": 15,
+        "m": "1 EL"
+      },
+      {
+        "z": "gurke",
+        "g": 100,
+        "m": "¼ Gurke"
+      }
     ],
-    "schritte": ["Reis 1–2 Minuten in die Mikrowelle.", "Lachs, Avocado und Gurke drauf, Sojasauce drüber."],
+    "schritte": [
+      "Reis 1–2 Minuten in die Mikrowelle.",
+      "Lachs, Avocado und Gurke drauf, Sojasauce drüber."
+    ],
     "rest": "Sojasauce, Gurke"
   }
 ]

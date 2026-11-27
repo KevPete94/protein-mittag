@@ -1,5 +1,5 @@
 // Offline-Unterstützung: erst Netz (damit Änderungen sofort ankommen), bei schlechtem Empfang nach 2,5 s der gespeicherte Stand.
-const CACHE = 'protein-mittag-v1';
+const CACHE = 'protein-mittag-v2';
 const SHELL = ['./', 'index.html', 'data/zutaten.json', 'data/gerichte.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
